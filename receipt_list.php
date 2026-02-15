@@ -26,10 +26,10 @@
 					?>	
 <?php
 	//Подключение к БД
-	$db = mysqli_connect("localhost", "sfabr", "asrtY67Q!") or die ("<p>Не удалось подключиться к серверу БД</p>");
-	mysqli_select_db($db, "parts_db") or die ("<p>Не удалось подключиться к базе данных</p>");
+    $db = mysqli_connect($mysql_location, $mysql_user, $mysql_password) or die ("<p>Не удалось подключиться к серверу БД</p>");
+	mysqli_select_db($db, $mysql_data_base) or die ("<p>Не удалось подключиться к базе данных</p>");
 	mysqli_set_charset($db, 'utf8');
-	
+    
 	//Загружаем данные о поставках элементов в работе из БД
 	$query_result = mysqli_query($db,  "SELECT 
 											receipt_list.id,

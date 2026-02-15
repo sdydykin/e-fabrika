@@ -1,4 +1,7 @@
 ﻿<?php
+	//Системные настройки
+	require $_SERVER['DOCUMENT_ROOT'] . "/sys_config.php";
+    
 	//Идентификатор пользователя
 	$id = intval($_GET["id"]);
 	
@@ -22,8 +25,8 @@
 	if(isset($_POST['btnUserSave']))
 	{
 		//Подключение к БД
-		$db = mysqli_connect("localhost", "sfabr", "asrtY67Q!") or die ("<p>Не удалось подключиться к серверу БД</p>");
-		mysqli_select_db($db, "parts_db") or die ("<p>Не удалось подключиться к базе данных</p>");
+        $db = mysqli_connect($mysql_location, $mysql_user, $mysql_password) or die ("<p>Не удалось подключиться к серверу БД</p>");
+		mysqli_select_db($db, $mysql_data_base) or die ("<p>Не удалось подключиться к базе данных</p>");
 		mysqli_set_charset($db, 'utf8');
 		
 		//Чтение параметров введенных пользователем
