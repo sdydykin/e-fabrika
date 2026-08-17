@@ -117,7 +117,11 @@
 						<li>Добавлена возможность конфигурирования системы под локальные инсталяции</li>
 						<li>Исходные коды системы опубликованы на <a href='https://github.com/sdydykin/e-fabrika'>GitHub</a></li>
 					</ul>
-
+                    <p><b>2026.08.16 - Версия 1.0.6</b></p>
+					<ul>
+						<li>В список Списаний добавлено поле Примечание</li>
+						<li>В список Поступлений добавлено поле Примечание</li>
+					</ul>
 					<h4>Контакты</h4>
 					<p><span class='fas fa-paper-plane'></span>  <a href='https://t.me/e_fabrika'>Телеграмм-канал</a></p>
 					<p><span class='fas fa-envelope'></span>  <a href='mailto:sdydykin@yandex.ru'>Электронная почта</a></p>

@@ -36,7 +36,8 @@
 											supplier_list.name AS supplier_name,
 											receipt_list.create_date,
 											receipt_list.status,
-											(receipt_list.delivery_cost + (SELECT SUM(receipt_spec.cost * receipt_spec.count) FROM receipt_spec WHERE receipt_spec.receipt_id = receipt_list.id)) AS total_cost
+											(receipt_list.delivery_cost + (SELECT SUM(receipt_spec.cost * receipt_spec.count) FROM receipt_spec WHERE receipt_spec.receipt_id = receipt_list.id)) AS total_cost,
+                                            receipt_list.note
 										FROM receipt_list INNER JOIN supplier_list ON receipt_list.supplier_id = supplier_list.id 
 										WHERE receipt_list.user_id = $user_id AND status = 'CREATED'
 										ORDER BY receipt_list.create_date");
@@ -53,6 +54,7 @@
 								<th>Поставка</th>
 								<th>Поставщик</th>
 								<th>Стоимость</th>
+                                <th>Примечание</th>
 							</tr>
 						</thead>
 						<tbody>";
@@ -66,17 +68,19 @@
 			$receipt_supplier = $row['supplier_name'];
 			$receipt_create_date = $row['create_date'];
 			$receipt_total_cost = round($row['total_cost'], 2);
+            $receipt_note = $row['note'];
 			
 			echo "			<tr class='mb-4'>
 								<th scope='row'>" . ($i + 1) . "</th>
-								<td><a class = 'text-decoration-none' href='receipt_config.php?id=$receipt_id'>Поставка элементов №" . str_pad($receipt_id, 4, "0", STR_PAD_LEFT) . " от $receipt_create_date</a></td>
+								<td class='text-nowrap'><a class = 'text-decoration-none' href='receipt_config.php?id=$receipt_id'>Поставка элементов №" . str_pad($receipt_id, 4, "0", STR_PAD_LEFT) . " от $receipt_create_date</a></td>
 								<td>$receipt_supplier</td>
 								<td>$receipt_total_cost</td>
+                                <td>$receipt_note</td>
 							</tr>";
 		}
 	else
 		echo "				<tr class='mb-4'> 
-								<td colspan=4>Нет поступлений элементов</td>
+								<td colspan=5>Нет поступлений элементов</td>
 							</tr>"; 
 						
 	echo "				</tbody>
@@ -88,7 +92,8 @@
 											supplier_list.name AS supplier_name,
 											receipt_list.order_date,
 											receipt_list.status,
-											(receipt_list.delivery_cost + (SELECT SUM(receipt_spec.cost * receipt_spec.count) FROM receipt_spec WHERE receipt_spec.receipt_id = receipt_list.id)) AS total_cost
+											(receipt_list.delivery_cost + (SELECT SUM(receipt_spec.cost * receipt_spec.count) FROM receipt_spec WHERE receipt_spec.receipt_id = receipt_list.id)) AS total_cost,
+                                            receipt_list.note
 										FROM receipt_list INNER JOIN supplier_list ON receipt_list.supplier_id = supplier_list.id 
 										WHERE receipt_list.user_id = $user_id AND status = 'ORDERED'
 										ORDER BY receipt_list.order_date");
@@ -105,6 +110,7 @@
 								<th>Поставка</th>
 								<th>Поставщик</th>
 								<th>Стоимость</th>
+                                <th>Примечание</th>
 							</tr>
 						</thead>
 						<tbody>";
@@ -118,17 +124,19 @@
 			$receipt_supplier = $row['supplier_name'];
 			$receipt_order_date = $row['order_date'];
 			$receipt_total_cost = round($row['total_cost'], 2);
-			
+			$receipt_note = $row['note'];
+
 			echo "			<tr class='mb-4'>
 								<th scope='row'>" . ($i + 1) . "</th>
-								<td><a class = 'text-decoration-none' href='receipt_config.php?id=$receipt_id'>Заказ элементов №" . str_pad($receipt_id, 4, "0", STR_PAD_LEFT) . " от $receipt_order_date</a></td>
+								<td class='text-nowrap'><a class = 'text-decoration-none' href='receipt_config.php?id=$receipt_id'>Заказ элементов №" . str_pad($receipt_id, 4, "0", STR_PAD_LEFT) . " от $receipt_order_date</a></td>
 								<td>$receipt_supplier</td>
 								<td>$receipt_total_cost</td>
+                                <td>$receipt_note<td>
 							</tr>";
 		}
 	else
 		echo "				<tr class='mb-4'> 
-								<td colspan=4>Нет заказанных элементов</td>
+								<td colspan=5>Нет заказанных элементов</td>
 							</tr>"; 
 						
 	echo "				</tbody>
@@ -140,7 +148,8 @@
 											supplier_list.name AS supplier_name,
 											receipt_list.receipt_date,
 											receipt_list.status,
-											(receipt_list.delivery_cost + (SELECT SUM(receipt_spec.cost * receipt_spec.count) FROM receipt_spec WHERE receipt_spec.receipt_id = receipt_list.id)) AS total_cost
+											(receipt_list.delivery_cost + (SELECT SUM(receipt_spec.cost * receipt_spec.count) FROM receipt_spec WHERE receipt_spec.receipt_id = receipt_list.id)) AS total_cost,
+                                            receipt_list.note
 										FROM receipt_list INNER JOIN supplier_list ON receipt_list.supplier_id = supplier_list.id 
 										WHERE receipt_list.user_id = $user_id AND status = 'DELIVERED'
 										ORDER BY receipt_list.receipt_date");
@@ -157,6 +166,7 @@
 								<th>Поставка</th>
 								<th>Поставщик</th>
 								<th>Стоимость</th>
+                                <th>Примечание</th>
 							</tr>
 						</thead>
 						<tbody>";
@@ -170,17 +180,19 @@
 			$receipt_supplier = $row['supplier_name'];
 			$receipt_delivery_date = $row['receipt_date'];
 			$receipt_total_cost = round($row['total_cost'], 2);
+			$receipt_note = $row['note'];
 			
 			echo "			<tr class='mb-4'>
 								<th scope='row'>" . ($i + 1) . "</th>
-								<td><a class = 'text-decoration-none' href='receipt_config.php?id=$receipt_id'>Передача элементов №" . str_pad($receipt_id, 4, "0", STR_PAD_LEFT) . " от $receipt_delivery_date</a></td>
+								<td class='text-nowrap'><a class = 'text-decoration-none' href='receipt_config.php?id=$receipt_id'>Передача элементов №" . str_pad($receipt_id, 4, "0", STR_PAD_LEFT) . " от $receipt_delivery_date</a></td>
 								<td>$receipt_supplier</td>
 								<td>$receipt_total_cost</td>
+                                <td>$receipt_note</td>
 							</tr>";
 		}
 	else
 		echo "				<tr class='mb-4'> 
-								<td colspan=4>Нет поступивших элементов</td>
+								<td colspan=5>Нет поступивших элементов</td>
 							</tr>"; 
 						
 	echo "				</tbody>

@@ -29,7 +29,8 @@
 	$query_result = mysqli_query($db,  "SELECT 
 											disposal_list.id,
 											disposal_list.disposal_date,
-											(SELECT SUM(disposal_spec.cost * disposal_spec.count) FROM disposal_spec WHERE disposal_spec.disposal_id = disposal_list.id) AS total_cost
+											(SELECT SUM(disposal_spec.cost * disposal_spec.count) FROM disposal_spec WHERE disposal_spec.disposal_id = disposal_list.id) AS total_cost,
+                                            disposal_list.note 
 										FROM disposal_list 
 										WHERE disposal_list.user_id = $user_id AND disposal_list.status = 'CREATED'
 										ORDER BY disposal_list.disposal_date");
@@ -46,6 +47,7 @@
 									<th>#</th>
 									<th>Списание</th>
 									<th>Стоимость</th>
+                                    <th>Примечание</th>
 								</tr>
 							</thead>
 							<tbody>";
@@ -58,16 +60,18 @@
 			$disposal_id = $row['id'];
 			$disposal_date = $row['disposal_date'];
 			$disposal_total_cost = round($row['total_cost'], 2);
-			
+			$disposal_note = $row['note'];
+
 			echo "				<tr class='mb-4'>
 									<th scope='row'>" . ($i + 1) . "</th>
-									<td><a class = 'text-decoration-none' href='disposal_config.php?id=$disposal_id'>Списание элементов №" . str_pad($disposal_id, 4, "0", STR_PAD_LEFT) . " от $disposal_date</a></td>
+									<td class='text-nowrap'><a class = 'text-decoration-none' href='disposal_config.php?id=$disposal_id'>Списание элементов №" . str_pad($disposal_id, 4, "0", STR_PAD_LEFT) . " от $disposal_date</a></td>
 									<td>$disposal_total_cost</td>
+                                    <td>$disposal_note</td>
 								</tr>";
 		}
 	else
 		echo "					<tr class='mb-4'> 
-									<td colspan=3>Нет списаний элементов</td>
+									<td colspan=4>Нет списаний элементов</td>
 								</tr>"; 
 						
 	echo "				</tbody>
@@ -77,7 +81,8 @@
 	$query_result = mysqli_query($db,  "SELECT 
 											disposal_list.id,
 											disposal_list.disposal_date,
-											(SELECT SUM(disposal_spec.cost * disposal_spec.count) FROM disposal_spec WHERE disposal_spec.disposal_id = disposal_list.id) AS total_cost
+											(SELECT SUM(disposal_spec.cost * disposal_spec.count) FROM disposal_spec WHERE disposal_spec.disposal_id = disposal_list.id) AS total_cost,
+                                            disposal_list.note 
 										FROM disposal_list 
 										WHERE disposal_list.user_id = $user_id AND disposal_list.status = 'RESERVED'
 										ORDER BY disposal_list.disposal_date");
@@ -94,6 +99,7 @@
 									<th>#</th>
 									<th>Списание</th>
 									<th>Стоимость</th>
+                                    <th>Примечание</th>
 								</tr>
 							</thead>
 							<tbody>";
@@ -106,16 +112,18 @@
 			$disposal_id = $row['id'];
 			$disposal_date = $row['disposal_date'];
 			$disposal_total_cost = round($row['total_cost'], 2);
-			
+			$disposal_note = $row['note'];
+
 			echo "				<tr class='mb-4'>
 									<th scope='row'>" . ($i + 1) . "</th>
-									<td><a class = 'text-decoration-none' href='disposal_config.php?id=$disposal_id'>Резерв элементов №" . str_pad($disposal_id, 4, "0", STR_PAD_LEFT) . " от $disposal_date</a></td>
+									<td class='text-nowrap'><a class = 'text-decoration-none' href='disposal_config.php?id=$disposal_id'>Резерв элементов №" . str_pad($disposal_id, 4, "0", STR_PAD_LEFT) . " от $disposal_date</a></td>
 									<td>$disposal_total_cost</td>
+                                    <td>$disposal_note</td>
 								</tr>";
 		}
 	else
 		echo "					<tr class='mb-4'> 
-									<td colspan=3>Нет зарезервированных элементов</td>
+									<td colspan=4>Нет зарезервированных элементов</td>
 								</tr>"; 
 						
 	echo "				</tbody>
@@ -125,7 +133,8 @@
 	$query_result = mysqli_query($db,  "SELECT 
 											disposal_list.id,
 											disposal_list.disposal_date,
-											(SELECT SUM(disposal_spec.cost * disposal_spec.count) FROM disposal_spec WHERE disposal_spec.disposal_id = disposal_list.id) AS total_cost
+											(SELECT SUM(disposal_spec.cost * disposal_spec.count) FROM disposal_spec WHERE disposal_spec.disposal_id = disposal_list.id) AS total_cost,
+                                            disposal_list.note 
 										FROM disposal_list 
 										WHERE disposal_list.user_id = $user_id AND disposal_list.status = 'UTILIZED'
 										ORDER BY disposal_list.disposal_date");
@@ -142,6 +151,7 @@
 									<th>#</th>
 									<th>Списание</th>
 									<th>Стоимость</th>
+                                    <th>Примечание</th>
 								</tr>
 							</thead>
 							<tbody>";
@@ -154,16 +164,18 @@
 			$disposal_id = $row['id'];
 			$disposal_date = $row['disposal_date'];
 			$disposal_total_cost = round($row['total_cost'], 2);
+            $disposal_note = $row['note'];
 			
 			echo "				<tr class='mb-4'>
 									<th scope='row'>" . ($i + 1) . "</th>
-									<td><a class = 'text-decoration-none' href='disposal_config.php?id=$disposal_id'>Передача элементов №" . str_pad($disposal_id, 4, "0", STR_PAD_LEFT) . " от $disposal_date</a></td>
+									<td class='text-nowrap'><a class = 'text-decoration-none' href='disposal_config.php?id=$disposal_id'>Передача элементов №" . str_pad($disposal_id, 4, "0", STR_PAD_LEFT) . " от $disposal_date</a></td>
 									<td>$disposal_total_cost</td>
+                                    <td>$disposal_note</td>
 								</tr>";
 		}
 	else
 		echo "					<tr class='mb-4'> 
-									<td colspan=3>Нет списанных элементов</td>
+									<td colspan=4>Нет списанных элементов</td>
 								</tr>"; 
 						
 	echo "				</tbody>
