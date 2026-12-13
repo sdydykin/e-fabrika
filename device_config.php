@@ -155,8 +155,6 @@
 									<label class = 'form-label' for = 'edtDeviceVer'>Исполнение:</label>
 									<input class = 'form-control' name = 'edtDeviceVer' type='text' value='$device_ver' placeholder='Исполнение устройства'>
 								</div>
-								
-								
 								<div class='mb-3'>
 									<label class = 'form-label' for = 'edtDeviceImage'>Изображение для устройства:</label>
 									<input class = 'form-control' type='file' id = 'edtdeviceImage' name = 'edtDeviceImage'>
@@ -207,9 +205,9 @@
 			echo "					<tr>
 										<th scope='row'>" . ($i + 1) . "</th>
 										<td><a class = 'text-decoration-none' href='device_board_config.php?device_id=$id&spec_item_id=$spec_item_id'>$board_name</a></td>
-										<td>$board_count</td>
 										<td>$board_rev</td>
 										<td>$board_ver</td>
+                                        <td>$board_count</td>
 									</tr>";
 		}
 	}
